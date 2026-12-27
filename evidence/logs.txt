@@ -1,0 +1,16 @@
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-131" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-131
+cache-control: no-store
+content-type: application/json
+Date: Sun, 27 Dec 2026 05:42:13 GMT
+
+{"status":"ok","uptime":4,"timestamp":"2026-12-27T05:42:13.318Z","dependencies":{"api":"up"}}
+
+
+# Next.js server log, lines for this request
+{"level":30,"time":"2026-12-27T05:42:13.268Z","service":"campus-events-web","correlationId":"exam-FA23-BCS-131","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-27T05:42:13.321Z","service":"campus-events-web","correlationId":"exam-FA23-BCS-131","route":"GET /api/health","status":200,"ms":35,"msg":"request completed"}
+
+# Booking API log: the same id is passed on to the next service
+{"level":30,"time":1798350133312,"service":"campus-events-api","correlationId":"exam-FA23-BCS-131","method":"GET","path":"/api/v1/resources","status":200,"ms":4,"msg":"api request completed"}

@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+
+  --color-ink: #1d1a3d;
+  --color-muted: #5a5876;
+  --color-mist: #eceef6;
+  --color-line: #c9ccdf;
+
+  --color-tech: #2747d9;
+  --color-culture: #c2185b;
+  --color-sports: #0b7046;
+  --color-sports-soft: #dcf3e6;
+  --color-career: #f7a600;
+  --color-talks: #6a35c9;
+  --color-amber-soft: #ffedc4;
+  --color-amber-ink: #6b4500;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-mist font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  h1 { letter-spacing: -0.025em; }
+  :focus-visible { outline: 3px solid var(--color-tech); outline-offset: 2px; }
+}
+
+@layer components {
+  /* A ticket: a coloured stub, a perforation, and a notch punched at each end of it. */
+  .ticket {
+    --stub: var(--stub-width, 5.75rem);
+    --notch: 0.625rem;
+    @apply relative flex rounded-2xl bg-white;
+    mask:
+      radial-gradient(circle at var(--stub) 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)),
+      radial-gradient(circle at var(--stub) 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px));
+    mask-composite: intersect;
+  }
+  .ticket::before {
+    content: '';
+    position: absolute;
+    inset-block: 1rem;
+    left: calc(var(--stub) - 1px);
+    border-left: 2px dashed var(--color-mist);
+  }
+  .ticket-stub {
+    @apply flex shrink-0 flex-col items-center justify-center gap-1 rounded-l-2xl py-5;
+    width: var(--stub);
+  }
+  .ticket-link a:hover { @apply underline decoration-2 underline-offset-4; }
+  /* The event page is the same ticket, with its stub on the right. */
+  @variant lg {
+    .ticket-large {
+      --edge: calc(100% - 22rem);
+      mask:
+        radial-gradient(circle at var(--edge) 0, #0000 1rem, #000 calc(1rem + 0.5px)),
+        radial-gradient(circle at var(--edge) 100%, #0000 1rem, #000 calc(1rem + 0.5px));
+      mask-composite: intersect;
+    }
+  }
+  /* The mask would clip an outer outline, so draw it inside. */
+  .ticket-link a:focus-visible { outline: none; }
+  .ticket-link a:focus-visible::after { @apply rounded-2xl; outline: 3px solid var(--color-tech); outline-offset: -3px; }
+
+  .button {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg bg-ink px-5 py-2.5 font-semibold text-white transition-colors hover:bg-tech disabled:cursor-default disabled:opacity-60;
+  }
+  .button-quiet { @apply bg-mist text-ink hover:bg-line; }
+  .link { @apply cursor-pointer font-semibold text-tech underline underline-offset-4 hover:text-ink; }
+
+  .field-label { @apply mb-1.5 block font-semibold; }
+  .field {
+    @apply block min-h-11 w-full rounded-lg border border-[#8a89a6] bg-white px-3 py-2;
+  }
+  .field[aria-invalid='true'] { @apply border-culture; }
+  .field-hint { @apply mt-1.5 text-sm text-muted; }
+  .field-error { @apply mt-1.5 text-sm font-semibold text-culture; }
+
+  .notice { @apply rounded-lg px-4 py-3; }
+  .notice-error { @apply bg-[#fde7ef] text-[#8e0f41]; }
+  .notice-success { @apply bg-sports-soft text-sports; }
+
+  .skeleton { @apply rounded-2xl bg-line/50 motion-safe:animate-pulse; }
+}
+
+/* Landing page: tickets dealt onto the page once, on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .deal { animation: deal 520ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  @keyframes deal { from { transform: translateX(5rem) rotate(6deg); opacity: 0; } }
+}
