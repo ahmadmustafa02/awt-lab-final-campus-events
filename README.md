@@ -2,6 +2,12 @@
 
 CSC337 Advanced Web Technologies, Lab Final. Ahmad Mustafa, FA23-BCS-131.
 
+| Live | Link |
+| --- | --- |
+| Site | https://campus-events-fa23-bcs-131.vercel.app |
+| Health check | https://campus-events-fa23-bcs-131.vercel.app/api/health |
+| Booking API | https://campus-events-api-fa23-bcs-131.vercel.app/api/v1/resources |
+
 **Variant 1** (last digit 1, 1 mod 4 = 1): resource = Event, booking = Reservation, 409 when no seats are left.
 
 | Folder | What it is |
