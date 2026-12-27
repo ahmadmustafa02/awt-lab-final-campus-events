@@ -53,5 +53,5 @@ npm test   # Jest, then Playwright against a production build (needs Google Chro
 
 ## Known limits
 
-- The API keeps data in memory. Reservations are lost when it restarts, which on Vercel includes scaling to zero.
+- The API keeps data in memory. Reservations are lost when it restarts, and if Vercel runs several copies at once under parallel traffic, each copy has its own data. A shared database would fix both.
 - `GET /api/v1/bookings` (staff only) is not in the exam's endpoint table. The staff page needs it to list reservations.

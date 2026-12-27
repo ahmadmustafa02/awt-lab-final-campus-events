@@ -25,8 +25,9 @@ export async function updateStatus(_previous: string | null, form: FormData): Pr
       correlationId,
     });
   } catch (err) {
-    if (err instanceof ApiError) return err.message;
-    throw err;
+    if (!(err instanceof ApiError)) throw err;
+    revalidatePath('/staff'); // someone else may have changed it, so show the current status
+    return err.message;
   }
   log.info({ bookingId: id, status }, 'reservation status changed');
   revalidatePath('/staff');
